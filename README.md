@@ -1,21 +1,14 @@
 # 媒体库
 
-本地媒体索引 + 网页浏览。C++17 / Win32，单 exe，无第三方运行时依赖；用 ffmpeg 读取视频信息并生成封面缩略图，`ffprobe.exe` 可选（没有时自动退回 ffmpeg 探测）。
+本地媒体索引 + 网页浏览。C++17 / Win32，单 exe，无第三方运行时依赖；用 ffmpeg 读取视频信息并生成封面缩略图。
 
 ## 快速开始
 
-双击 `run.bat` 打开 <http://127.0.0.1:8099/>（精简包已带编译好的 exe，无需编译）。
+双击 `run.bat` （管理员权限）打开 <http://127.0.0.1:8099/>。
 
 需要结束后台时双击 `stop.bat`，或执行 `taskkill /IM media_server.exe /F`。
 
-精简包只包含运行所需文件：`bin\media_server.exe`、`bin\ffmpeg.exe`、`web\`、`run.bat`、`stop.bat`、`README.md`；不含 `ffprobe.exe`、测试素材、CSV、缓存和源码。需要重新编译时使用完整源码包。
-
-手动方式（有源码时）：
-
-```bat
-build.bat
-bin\media_server.exe --open
-```
+精简包只包含运行所需文件：`bin\media_server.exe`、`bin\ffmpeg.exe`、`web\`、`run.bat`、`stop.bat`、`README.md`。
 
 每次启动会在网页里先选择索引方式：
 
@@ -40,13 +33,12 @@ ffmpeg.exe 已随包提供，不依赖系统安装的 ffmpeg。
 
 官方 VC++ 2015–2022 x64 运行库： https://aka.ms/vs/17/release/vc_redist.x64.exe
 
-PowerShell 下载并静默安装：
-
+- PowerShell 下载并静默安装：
 powershell
 Invoke-WebRequest -Uri "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile "$env:TEMP\vc_redist.x64.exe"
 Start-Process "$env:TEMP\vc_redist.x64.exe" -ArgumentList "/install","/quiet","/norestart" -Wait
-CMD 下载并静默安装：
 
+- CMD 下载并静默安装：
 bat
 curl.exe -L "https://aka.ms/vs/17/release/vc_redist.x64.exe" -o "%TEMP%\vc_redist.x64.exe"
 "%TEMP%\vc_redist.x64.exe" /install /quiet /norestart
