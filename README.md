@@ -34,14 +34,14 @@ ffmpeg.exe 已随包提供，不依赖系统安装的 ffmpeg。
 官方 VC++ 2015–2022 x64 运行库： https://aka.ms/vs/17/release/vc_redist.x64.exe
 
 - PowerShell 下载并静默安装：
-powershell
-Invoke-WebRequest -Uri "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile "$env:TEMP\vc_redist.x64.exe"
-Start-Process "$env:TEMP\vc_redist.x64.exe" -ArgumentList "/install","/quiet","/norestart" -Wait
+powershell  
+Invoke-WebRequest -Uri "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile "$env:TEMP\vc_redist.x64.exe"  
+Start-Process "$env:TEMP\vc_redist.x64.exe" -ArgumentList "/install","/quiet","/norestart" -Wait  
 
 - CMD 下载并静默安装：
-bat
-curl.exe -L "https://aka.ms/vs/17/release/vc_redist.x64.exe" -o "%TEMP%\vc_redist.x64.exe"
-"%TEMP%\vc_redist.x64.exe" /install /quiet /norestart
+bat  
+curl.exe -L "https://aka.ms/vs/17/release/vc_redist.x64.exe" -o "%TEMP%\vc_redist.x64.exe"  
+"%TEMP%\vc_redist.x64.exe" /install /quiet /norestart  
 
 ## 功能
 
